@@ -1,0 +1,24 @@
+# Виртуальное окружение Python
+.venv/
+venv/
+env/
+
+# База данных SQLite
+db.sqlite3
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+
+# Файлы IDE (например, VS Code, PyCharm)
+.vscode/
+.idea/
+
+# Системные файлы macOS
+.DS_Store
+
+# Файлы переменных окружения (если есть)
+.env
+
+# Статические файлы (если используется collectstatic)
+staticfiles/
