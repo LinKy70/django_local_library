@@ -1,4 +1,4 @@
-{% extends "catalog/base_generic.html" %}
+{% extends "base_generic.html" %}
 {% load static %}
 
 <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
@@ -19,8 +19,11 @@
     <li><strong>Copies:</strong> {{ num_instances }}</li>
     <li><strong>Copies available:</strong> {{ num_instances_available }}</li>
     <li><strong>Authors:</strong> {{ num_authors }}</li>
-    <li><strong>Книг со словом "Принц" в заголовке:</strong> {{ word }}</li>
+    <li><strong>Книг со словом "Принц" в заголовке:</strong> {{ num_books_with_search_word }}</li>
     <li><strong>Жанров:</strong> {{ num_genres }}</li>
   </ul>
+  <p>
+    You have visited this page {{ num_visits }} time{{ num_visits|pluralize }}.
+  </p>
 
 {% endblock %}
