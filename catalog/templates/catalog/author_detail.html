@@ -5,14 +5,31 @@
 
   <p><strong>Date of birth:</strong> {{ author.date_of_birth }}</p>
   <p><strong>Died:</strong> {{ author.date_of_death }}</p>
-  <p><strong>Author`s books:</strong> {{ author.books }}</p>
- 
-  {% for book in author.book_set.all %}
-    <li>
-      <a href="{{ book.get_absolute_url }}">{{ book.title }}</a>
-    </li>
-  {% empty %}
-    <li>У этого автора пока нет книг.</li>
-  {% endfor %}
 
+  <p><strong>Author's books:</strong></p>
+  <ul>
+    {% for book in author.book_set.all %}
+      <li>
+        <a href="{{ book.get_absolute_url }}">{{ book.title }}</a>
+      </li>
+    {% empty %}
+      <li>У этого автора пока нет книг.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
+
+{% block sidebar %}
+  {{ block.super }}
+
+  {% if perms.catalog.change_author or perms.catalog.delete_author %}
+    <hr>
+    <ul class="sidebar-nav">
+      {% if perms.catalog.change_author %}
+        <li><a href="{% url 'author-update' author.id %}">Update author</a></li>
+      {% endif %}
+      {% if not author.book_set.all and perms.catalog.delete_author %}
+        <li><a href="{% url 'author-delete' author.id %}">Delete author</a></li>
+      {% endif %}
+    </ul>
+  {% endif %}
 {% endblock %}
